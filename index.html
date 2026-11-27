@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Zavier ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:'Quicksand',sans-serif;
+  color:#75465e;
+  background:linear-gradient(135deg,#fff0f6,#ffdce9,#fff8f1);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+header {
+  text-align:center;
+  padding:25px 10px 10px;
+}
+
+.logo {
+  font-family:'Pacifico',cursive;
+  color:#df78a3;
+  font-size:25px;
+}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:7px;
+  padding:12px;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+}
+
+nav button,.btn {
+  border:0;
+  border-radius:25px;
+  padding:11px 15px;
+  background:white;
+  color:#75465e;
+  box-shadow:0 4px 12px #d98ba522;
+  font-weight:700;
+}
+
+nav button.active,.primary {
+  background:#e982aa;
+  color:white;
+}
+
+main {
+  max-width:620px;
+  margin:auto;
+  padding:12px;
+}
+
+.page {
+  display:none;
+  animation:fade .4s ease;
+}
+
+.page.active {display:block;}
+
+@keyframes fade {
+  from {opacity:0;transform:translateY(12px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+.card {
+  background:#ffffffd9;
+  border:2px solid white;
+  border-radius:25px;
+  padding:25px 20px;
+  margin:15px 0;
+  text-align:center;
+  box-shadow:0 8px 25px #d98ba51c;
+}
+
+h1 {
+  font-family:'Pacifico',cursive;
+  font-size:32px;
+  color:#dc75a0;
+  font-weight:400;
+}
+
+h2 {color:#d8759e;}
+
+p {line-height:1.8;}
+
+.small {
+  font-size:13px;
+  color:#aa8294;
+}
+
+.heart {
+  font-size:75px;
+  animation:beat 1.2s infinite;
+}
+
+@keyframes beat {
+  50% {transform:scale(1.16);}
+}
+
+.envelope {
+  border:0;
+  background:none;
+  font-size:95px;
+  padding:10px;
+}
+
+.letter {
+  display:none;
+  text-align:left;
+  background:#fff3f8;
+  border-radius:18px;
+  padding:20px;
+  line-height:1.9;
+}
+
+.letter.open {display:block;animation:fade .5s;}
+
+.game-area {
+  height:280px;
+  position:relative;
+  overflow:hidden;
+  border:2px dashed #efa8c4;
+  background:#fff0f6;
+  border-radius:20px;
+  margin:15px 0;
+}
+
+.falling {
+  position:absolute;
+  top:-35px;
+  font-size:30px;
+  animation:fall 2.7s linear forwards;
+}
+
+@keyframes fall {
+  to {transform:translateY(330px) rotate(180deg);}
+}
+
+.answer {
+  display:block;
+  width:100%;
+  border:1px solid #f0b6cd;
+  background:white;
+  color:#75465e;
+  padding:13px;
+  border-radius:15px;
+  margin:9px 0;
+}
+
+.answer:disabled {opacity:.65;}
+
+input,textarea {
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:10px 0;
+  border:1px solid #efb4cb;
+  border-radius:15px;
+  font:inherit;
+  color:#75465e;
+  background:white;
+}
+
+textarea {
+  min-height:100px;
+  resize:vertical;
+}
+
+.message {
+  background:#fff0f6;
+  padding:13px;
+  border-radius:15px;
+  text-align:left;
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+
+footer {
+  text-align:center;
+  padding:30px 10px;
+  color:#b07c94;
+  font-size:13px;
+}
+
+.float {
+  position:fixed;
+  bottom:-30px;
+  pointer-events:none;
+  animation:up 5s linear forwards;
+  z-index:10;
+}
+
+@keyframes up {
+  to {transform:translateY(-110vh) rotate(40deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">♡ our little world ♡</div>
+  <p class="small">a special place made with love</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('letter',this)">Letter 💌</button>
+  <button onclick="showPage('game',this)">Game 🎮</button>
+  <button onclick="showPage('quiz',this)">Quiz 💗</button>
+  <button onclick="showPage('messages',this)">Messages 💬</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="card">
+    <div class="heart">💗</div>
+    <p>♡ a little surprise for you ♡</p>
+    <h1>Hi, Zavier!</h1>
+    <p>
+      Welcome to our little world.
+      I made this special place just for you,
+      sayang.
+    </p>
+    <button class="btn primary" onclick="showPage('letter')">
+      Open your surprise ♡
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>Things waiting for you</h2>
+    <p>💌 A little letter</p>
+    <p>🎮 A fun mini game</p>
+    <p>💗 A love quiz</p>
+    <p>💬 A message corner</p>
+    <p>🎀 Lots of little surprises</p>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="page" id="letter">
+  <div class="card">
+    <h1>A letter for you</h1>
+    <p>Tap the envelope to open it!</p>
+
+    <button class="envelope" onclick="openLetter()">💌</button>
+
+    <div class="letter" id="letterText">
+      <h2>Dear Zavier ♡</h2>
+
+      <p>
+        Hi, sayang!<br><br>
+
+        I made this little website because
+        I wanted to give you something special.
+
+        A little place where you can find
+        cute surprises and reminders of
+        how much you mean to me.
+
+        <br><br>
+
+        Thank you for being part of my days.
+        Thank you for all the little moments
+        that make me happy.
+
+        <br><br>
+
+        I hope whenever you open this website,
+        it reminds you that someone is always
+        cheering for you.
+
+        <br><br>
+
+        You deserve all the happiness
+        in this world.
+
+        <br><br>
+
+        With love,<br>
+        Your favorite person. ♡
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section class="page" id="game">
+  <div class="card">
+    <h1>Catch the hearts!</h1>
+    <p>Tap the falling hearts before time runs out!</p>
+
+    <h2>Score: <span id="score">0</span></h2>
+    <h2>Time: <span id="time">20</span>s</h2>
+
+    <div class="game-area" id="gameArea">
+      <p class="small" id="gameHint">Ready, Zavier? ♡</p>
+    </div>
+
+    <button class="btn primary" id="startGame" onclick="startGame()">
+      Start game ♡
+    </button>
+
+    <p class="small">
+      Best score: <span id="best">0</span>
+    </p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="quiz">
+  <div class="card">
+    <h1>Love quiz ♡</h1>
+    <p id="question">Let's see how well you know us!</p>
+
+    <div id="answers"></div>
+
+    <p id="feedback"></p>
+
+    <button class="btn primary" id="nextQuiz" onclick="nextQuestion()">
+      Start quiz ♡
+    </button>
+  </div>
+</section>
+
+<!-- MESSAGES -->
+<section class="page" id="messages">
+  <div class="card">
+    <h1>Little message box</h1>
+    <p>Leave a little message here, sayang ♡</p>
+
+    <input id="sender" placeholder="Your nickname">
+
+    <textarea id="messageInput"
+      placeholder="Write something sweet..."></textarea>
+
+    <button class="btn primary" onclick="sendMessage()">
+      Send message 💌
+    </button>
+
+    <div id="messageList"></div>
+
+    <p class="small">
+      Messages are saved on this browser only.
+    </p>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<div class="card">
+  <h2>🎵 A little melody</h2>
+  <p class="small">An original little tune for you.</p>
+  <button class="btn primary" id="musicButton"
+    onclick="toggleMusic()">▶ Play music</button>
+</div>
+
+</main>
+
+<footer>
+  Made with love ♡<br>
+  Especially for Zavier.
+</footer>
+
+<script>
+
+// PAGE NAVIGATION
+function showPage(id,button) {
+  document.querySelectorAll('.page')
+    .forEach(p=>p.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button')
+    .forEach(b=>b.classList.remove('active'));
+
+  if(button) button.classList.add('active');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// FLOATING HEARTS
+function hearts() {
+  const h=document.createElement('div');
+  h.className='float';
+  h.textContent=['💗','💕','🌸','🎀','💖'][
+    Math.floor(Math.random()*5)
+  ];
+
+  h.style.left=Math.random()*90+'vw';
+  h.style.fontSize='25px';
+
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+
+// OPEN LETTER
+function openLetter() {
+  document.getElementById('letterText')
+    .classList.toggle('open');
+
+  hearts();
+}
+
+// HEART GAME
+let score=0;
+let time=20;
+let playing=false;
+let gameTimer;
+let spawnTimer;
+
+let best=Number(localStorage.getItem('zavierBest')||0);
+
+document.getElementById('best').textContent=best;
+
+function startGame() {
+  if(playing) return;
+
+  playing=true;
+  score=0;
+  time=20;
+
+  document.getElementById('score').textContent=score;
+  document.getElementById('time').textContent=time;
+  document.getElementById('gameArea').innerHTML='';
+  document.getElementById('startGame').disabled=true;
+
+  spawnTimer=setInterval(()=>{
+    if(!playing) return;
+
+    const heart=document.createElement('span');
+    heart.className='falling';
+    heart.textContent=['💗','💕','💖','💝'][
+      Math.floor(Math.random()*4)
+    ];
+
+    heart.style.left=Math.random()*85+'%';
+
+    heart.onclick=()=>{
+      if(!playing) return;
+
+      score++;
+      document.getElementById('score').textContent=score;
+      heart.remove();
+    };
+
+    document.getElementById('gameArea').appendChild(heart);
+
+    setTimeout(()=>heart.remove(),2800);
+
+  },650);
+
+  gameTimer=setInterval(()=>{
+    time--;
+    document.getElementById('time').textContent=time;
+
+    if(time<=0) endGame();
+
+  },1000);
+}
+
+function endGame() {
+  playing=false;
+
+  clearInterval(gameTimer);
+  clearInterval(spawnTimer);
+
+  document.getElementById('startGame').disabled=false;
+  document.getElementById('startGame').textContent='Play again ♡';
+
+  document.getElementById('gameArea').innerHTML=
+    '<div style="padding:65px 10px;text-align:center">🎉<br>Game over!<br>You caught '+score+' hearts! 💗</div>';
+
+  if(score>best) {
+    best=score;
+    localStorage.setItem('zavierBest',best);
+    document.getElementById('best').textContent=best;
+  }
+}
+
+// LOVE QUIZ
+const questions=[
+  {
+    q:"What's the sweetest thing about us?",
+    a:["Our little moments","Winning arguments","Nothing"],
+    correct:0
+  },
+  {
+    q:"What should we always make time for?",
+    a:["Each other","Only sleeping","Being busy"],
+    correct:0
+  },
+  {
+    q:"How much love is sent your way?",
+    a:["A little","A whole universe","Zero"],
+    correct:1
+  }
+];
+
+let qi=0;
+
+function renderQuiz() {
+  const q=questions[qi];
+
+  document.getElementById('question').textContent=q.q;
+  document.getElementById('answers').innerHTML='';
+
+  q.a.forEach((answer,i)=>{
+    const b=document.createElement('button');
+    b.className='answer';
+    b.textContent=answer;
+
+    b.onclick=()=>{
+      document.querySelectorAll('.answer')
+        .forEach(x=>x.disabled=true);
+
+      document.getElementById('feedback').textContent=
+        i===q.correct
+        ?'Yay! You got it! 💗'
+        :'Hehe, nice try! 💕';
+
+      document.getElementById('nextQuiz').textContent=
+        qi===questions.length-1?'Finish ♡':'Next question →';
+    };
+
+    document.getElementById('answers').appendChild(b);
+  });
+}
+
+function nextQuestion() {
+  if(document.getElementById('answers').children.length===0) {
+    renderQuiz();
+    return;
+  }
+
+  if(!document.querySelector('.answer:disabled')) return;
+
+  qi++;
+
+  if(qi>=questions.length) {
+    document.getElementById('question').textContent=
+      'You finished the quiz! 💗';
+
+    document.getElementById('answers').innerHTML=
+      '<h2>You are loved!</h2><p>Thanks for playing, Zavier ♡</p>';
+
+    document.getElementById('nextQuiz').style.display='none';
+
+    hearts();
+    return;
+  }
+
+  document.getElementById('feedback').textContent='';
+  renderQuiz();
+}
+
+// MESSAGE BOX
+function sendMessage() {
+  const sender=
+    document.getElementById('sender').value.trim()||'Sayang';
+
+  const msg=
+    document.getElementById('messageInput').value.trim();
+
+  if(!msg) {
+    alert('Write a little message first! ♡');
+    return;
+  }
+
+  const messages=JSON.parse(
+    localStorage.getItem('zavierMessages')||'[]'
+  );
+
+  messages.unshift({sender,msg});
+
+  localStorage.setItem(
+    'zavierMessages',
+    JSON.stringify(messages)
+  );
+
+  document.getElementById('messageInput').value='';
+
+  renderMessages();
+}
+
+function renderMessages() {
+  const messages=JSON.parse(
+    localStorage.getItem('zavierMessages')||'[]'
+  );
+
+  const list=document.getElementById('messageList');
+  list.innerHTML='';
+
+  messages.forEach(m=>{
+    const box=document.createElement('div');
+    box.className='message';
+
+    const title=document.createElement('strong');
+    title.textContent=m.sender+' ♡';
+
+    const body=document.createElement('p');
+    body.textContent=m.msg;
+
+    box.append(title,body);
+    list.appendChild(box);
+  });
+}
+
+renderMessages();
+
+// ORIGINAL MUSIC
+let audioCtx=null;
+let musicOn=false;
+let musicInterval=null;
+let noteIndex=0;
+
+const notes=[
+  392,440,523.25,440,
+  349.23,392,440,523.25
+];
+
+function playNote() {
+  if(!audioCtx || audioCtx.state!=='running') return;
+
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+
+  osc.type='sine';
+  osc.frequency.value=notes[noteIndex++%notes.length];
+
+  gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.06,audioCtx.currentTime+0.04
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,audioCtx.currentTime+0.32
+  );
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start();
+  osc.stop(audioCtx.currentTime+0.34);
+}
+
+async function toggleMusic() {
+  const btn=document.getElementById('musicButton');
+
+  if(musicOn) {
+    clearInterval(musicInterval);
+    await audioCtx.suspend();
+
+    musicOn=false;
+    btn.textContent='▶ Play music';
+
+  } else {
+    try {
+      audioCtx=audioCtx||
+        new(window.AudioContext||window.webkitAudioContext)();
+
+      await audioCtx.resume();
+
+      musicOn=true;
+      playNote();
+
+      musicInterval=setInterval(playNote,380);
+
+      btn.textContent='Ⅱ Pause music';
+
+    } catch(e) {
+      alert('Music could not be started.');
+    }
+  }
+}
+
+// BACKGROUND DECORATIONS
+setInterval(()=>{
+  if(!document.hidden && Math.random()>.4) hearts();
+},2500);
+
+</script>
+</body>
+</html>
